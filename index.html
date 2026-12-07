@@ -128,7 +128,8 @@ function renderFtivBoardV2(root, o){
       if(!inHalf(it, h)) return "";
       const col = F3 && it[5] ? esc(it[5]) : it[0] === "p" ? "g" : "r";
       const end = it[0] === "n" ? "" : it[3] ? `<b>~${esc(it[3])}</b> <small>(${minutesOf(it[1], it[3])}분)</small> ` : `<span class="${col}">(진행 중)</span> `;
-      return `<div class="ln idle k" data-pair="${i}-${j}">${end}${esc(it[4] || "")}</div>`;
+      const lc = !F3 ? "k" : it[5] ? esc(it[5]) : it[0] === "n" ? "k" : it[0] === "p" ? "g" : "r";   // 조치사항 글자색 = 비가동 내용과 같은 색
+      return `<div class="ln idle ${lc}" data-pair="${i}-${j}">${end}${esc(it[4] || "")}</div>`;
     }).join("");
 
   const rows = (o.r || []).map((r, i) => {
