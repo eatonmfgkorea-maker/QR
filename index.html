@@ -127,8 +127,8 @@ function renderFtivBoardV2(root, o){
     idles.map((it, j) => {
       if(!inHalf(it, h)) return "";
       const col = F3 && it[5] ? esc(it[5]) : it[0] === "p" ? "g" : "r";
-      const end = it[0] === "n" ? "" : it[3] ? `<b>~${esc(it[3])}</b> <small>(${minutesOf(it[1], it[3])}분)</small> ` : `<span class="${col}">(진행 중)</span> `;
-      const lc = !F3 ? "k" : it[5] ? esc(it[5]) : it[0] === "n" ? "k" : it[0] === "p" ? "g" : "r";   // 조치사항 글자색 = 비가동 내용과 같은 색
+      const end = it[0] === "n" ? "" : it[3] ? `<b>~${esc(it[3])}</b> <small>(${minutesOf(it[1], it[3])}분)</small> ` : `<span class="${it[7] ? esc(it[7]) : col}">(진행 중)</span> `;
+      const lc = !F3 ? "k" : it[7] ? esc(it[7]) : it[5] ? esc(it[5]) : it[0] === "n" ? "k" : it[0] === "p" ? "g" : "r";   // 조치사항 글자색 : 따로 고른 색(it[7]), 없으면 비가동 내용과 같은 색
       return `<div class="ln idle ${lc}" data-pair="${i}-${j}">${end}${esc(it[4] || "")}</div>`;
     }).join("");
 
